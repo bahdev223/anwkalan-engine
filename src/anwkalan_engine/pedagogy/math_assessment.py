@@ -158,7 +158,7 @@ def equivalent_math(left: Any, right: Any, *, allow_text_fallback: bool = True) 
     # single-letter variables through the historical implicit multiplication.
     if not allow_text_fallback:
         for text in (left_text, right_text):
-            without_radicals = re.sub(r"(?i)\bsqrt\s*\(", "(", text)
+            without_radicals = re.sub(r"(?i)(?<![A-Za-z])sqrt\s*\(", "(", text)
             if re.search(r"[A-Za-z]{2,}\s*\(", without_radicals):
                 return False
 
