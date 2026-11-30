@@ -1,0 +1,71 @@
+[
+  {
+    "id": "count-four-duplicated-object",
+    "input": {
+      "outcome": "failure",
+      "phase": "independent_practice",
+      "mastery": 0.58,
+      "confidence": 0.4,
+      "consecutive_failures": 2,
+      "progression_status": "LEARNING",
+      "last_error": "COUNT_DUPLICATED_OBJECT",
+      "current_activity": 72,
+      "current_capability": "count_objects",
+      "available_activities": [
+        {"id": 72, "capability": "count_objects", "difficulty": 2},
+        {"id": 73, "capability": "choice", "difficulty": 1}
+      ],
+      "offline": true
+    },
+    "expected": {
+      "decision": "SWITCH_ACTIVITY_TYPE",
+      "reason_code": "REPEATED_COUNTING_ERROR",
+      "target_capability": "choice",
+      "target_activity": 73,
+      "reveal_answer": false,
+      "difficulty_delta": -1,
+      "hint_id": "count-each-object-once",
+      "session_action": "continue",
+      "policy_version": "primary-mali-v1"
+    }
+  },
+  {
+    "id": "first-generic-failure",
+    "input": {
+      "outcome": "failure",
+      "consecutive_failures": 1,
+      "current_activity": 10,
+      "current_capability": "match"
+    },
+    "expected": {
+      "decision": "RETRY",
+      "reason_code": "FIRST_FAILURE",
+      "target_capability": "match",
+      "target_activity": 10,
+      "reveal_answer": false,
+      "difficulty_delta": 0,
+      "hint_id": null,
+      "session_action": "continue",
+      "policy_version": "primary-mali-v1"
+    }
+  },
+  {
+    "id": "demonstration-does-not-master",
+    "input": {
+      "outcome": "success",
+      "phase": "demonstration",
+      "progression_status": "ACQUIRED"
+    },
+    "expected": {
+      "decision": "NEXT_ACTIVITY",
+      "reason_code": "DEMONSTRATION_IS_NOT_MASTERY",
+      "target_capability": null,
+      "target_activity": null,
+      "reveal_answer": false,
+      "difficulty_delta": 0,
+      "hint_id": null,
+      "session_action": "continue",
+      "policy_version": "primary-mali-v1"
+    }
+  }
+]
