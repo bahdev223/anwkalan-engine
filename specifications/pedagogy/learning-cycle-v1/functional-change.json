@@ -1,0 +1,242 @@
+{
+  "schema": "anw-learning-cycle-design/1",
+  "status": "draft",
+  "official_curriculum": false,
+  "auto_publish": false,
+  "provenance": "Proposition originale de conception issue de la cartographie pédagogique du 9 octobre 2026 ; à adapter au programme et à relire.",
+  "required_reviews": [
+    "alignment",
+    "answer_keys",
+    "language",
+    "accessibility"
+  ],
+  "retention_days": [
+    7,
+    30
+  ],
+  "reflection": {
+    "before": [
+      "Quelle méthode choisis-tu ?",
+      "Penses-tu réussir seul, avec un peu d’aide, ou ne sais-tu pas encore ?"
+    ],
+    "after": [
+      "Explique ta démarche.",
+      "Qu’as-tu changé ?",
+      "Peux-tu l’expliquer à une autre personne ?"
+    ]
+  },
+  "language_bridge": {
+    "status": "needs_local_authoring",
+    "instruction_language": null,
+    "target_language": null,
+    "familiar_text": null,
+    "target_text": null,
+    "rule": "Le professeur choisit les langues et fait relire les textes et les voix. Adapter la consigne ne doit pas remplacer la compétence ciblée."
+  },
+  "id": "functional-change",
+  "audiences": [
+    "child",
+    "youth",
+    "adult"
+  ],
+  "context": "Non formel — présentation et situations adaptées à l’âge",
+  "objective": {
+    "title": "Calculer et vérifier un rendu de monnaie",
+    "success_criterion": "Identifier le prix et la somme versée, calculer le reste et vérifier prix + reste = somme versée dans une situation nouvelle.",
+    "evidence_kind": "artifact"
+  },
+  "quiz_drafts": [
+    {
+      "title": "Achat 1",
+      "statement": "Un achat coûte 650 FCFA. Tu verses 1000 FCFA. Combien doit-on te rendre ?",
+      "choices": [
+        {
+          "text": "350",
+          "is_correct": true
+        },
+        {
+          "text": "351",
+          "is_correct": false
+        },
+        {
+          "text": "349",
+          "is_correct": false
+        },
+        {
+          "text": "352",
+          "is_correct": false
+        }
+      ],
+      "explanation": "1000 − 650 = 350 FCFA. On vérifie : 650 + 350 = 1000.",
+      "variant_role": "practice",
+      "status": "draft"
+    },
+    {
+      "title": "Achat 2",
+      "statement": "Un achat coûte 725 FCFA. Tu verses 1000 FCFA. Combien doit-on te rendre ?",
+      "choices": [
+        {
+          "text": "275",
+          "is_correct": true
+        },
+        {
+          "text": "276",
+          "is_correct": false
+        },
+        {
+          "text": "274",
+          "is_correct": false
+        },
+        {
+          "text": "277",
+          "is_correct": false
+        }
+      ],
+      "explanation": "1000 − 725 = 275 FCFA. On vérifie : 725 + 275 = 1000.",
+      "variant_role": "diagnostic_baseline",
+      "status": "draft"
+    },
+    {
+      "title": "Achat 3",
+      "statement": "Un achat coûte 1375 FCFA. Tu verses 2000 FCFA. Combien doit-on te rendre ?",
+      "choices": [
+        {
+          "text": "625",
+          "is_correct": true
+        },
+        {
+          "text": "626",
+          "is_correct": false
+        },
+        {
+          "text": "624",
+          "is_correct": false
+        },
+        {
+          "text": "627",
+          "is_correct": false
+        }
+      ],
+      "explanation": "2000 − 1375 = 625 FCFA. On vérifie : 1375 + 625 = 2000.",
+      "variant_role": "diagnostic_contrast",
+      "status": "draft"
+    },
+    {
+      "title": "Achat 4",
+      "statement": "Un achat coûte 975 FCFA. Tu verses 1500 FCFA. Combien doit-on te rendre ?",
+      "choices": [
+        {
+          "text": "525",
+          "is_correct": true
+        },
+        {
+          "text": "526",
+          "is_correct": false
+        },
+        {
+          "text": "524",
+          "is_correct": false
+        },
+        {
+          "text": "527",
+          "is_correct": false
+        }
+      ],
+      "explanation": "1500 − 975 = 525 FCFA. On vérifie : 975 + 525 = 1500.",
+      "variant_role": "validation",
+      "status": "draft"
+    },
+    {
+      "title": "Achat 5",
+      "statement": "Un achat coûte 1450 FCFA. Tu verses 2000 FCFA. Combien doit-on te rendre ?",
+      "choices": [
+        {
+          "text": "550",
+          "is_correct": true
+        },
+        {
+          "text": "551",
+          "is_correct": false
+        },
+        {
+          "text": "549",
+          "is_correct": false
+        },
+        {
+          "text": "552",
+          "is_correct": false
+        }
+      ],
+      "explanation": "2000 − 1450 = 550 FCFA. On vérifie : 1450 + 550 = 2000.",
+      "variant_role": "retention_7",
+      "status": "draft"
+    },
+    {
+      "title": "Achat 6",
+      "statement": "Un achat coûte 3875 FCFA. Tu verses 5000 FCFA. Combien doit-on te rendre ?",
+      "choices": [
+        {
+          "text": "1125",
+          "is_correct": true
+        },
+        {
+          "text": "1126",
+          "is_correct": false
+        },
+        {
+          "text": "1124",
+          "is_correct": false
+        },
+        {
+          "text": "1127",
+          "is_correct": false
+        }
+      ],
+      "explanation": "5000 − 3875 = 1125 FCFA. On vérifie : 3875 + 1125 = 5000.",
+      "variant_role": "retention_30",
+      "status": "draft"
+    }
+  ],
+  "diagnostic_design": {
+    "hypothesis": "language",
+    "comparison": "Présenter deux achats comparables, une fois par écrit et une fois avec prix et pièces/billets représentés. Faire expliquer les données utiles.",
+    "observation": "Distinguer lecture, identification des montants et calcul sans conclure à partir d’une seule réponse."
+  },
+  "mission": {
+    "kind": "mission",
+    "title": "Vérifier une monnaie dans une situation simulée",
+    "instructions": "Avec des objets et des montants fictifs, simule un achat de 850 FCFA réglé avec 2 000 FCFA. Calcule et représente la monnaie à rendre, puis explique comment tu vérifies. Aucun achat ni paiement réel n’est demandé.",
+    "rubric": [
+      {
+        "id": "identify",
+        "label": "Identifie séparément prix et somme versée",
+        "max_points": 2
+      },
+      {
+        "id": "change",
+        "label": "Calcule et représente correctement la monnaie à rendre",
+        "max_points": 2
+      },
+      {
+        "id": "verify",
+        "label": "Vérifie que le prix et la monnaie correspondent à la somme reçue, et explique",
+        "max_points": 2
+      }
+    ],
+    "medium": "objects",
+    "materials": "Papier et crayon ; éventuellement des objets ou des morceaux de papier pour représenter des billets fictifs.",
+    "expected_output": "Une représentation de la monnaie à rendre et une vérification écrite ou expliquée du total.",
+    "self_check": [
+      "Je distingue le prix, la somme reçue et la monnaie.",
+      "La monnaie et le prix donnent la somme reçue.",
+      "Je réalise le calcul sans aide ni achat réel."
+    ],
+    "estimated_minutes": 10
+  },
+  "warning": "L’âge et la familiarité avec l’écrit restent indépendants. Une difficulté de français ne doit pas être confondue avec une difficulté de calcul.",
+  "teacher_reference": {
+    "expected_change_fcfa": 1150,
+    "verification": "850 + 1150 = 2000",
+    "visibility": "Référence pour la relecture ; ne pas afficher sur la fiche apprenant."
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "schema": "anw-learning-cycle-design/1",
+  "status": "draft",
+  "official_curriculum": false,
+  "auto_publish": false,
+  "provenance": "Proposition originale de conception issue de la cartographie pédagogique du 9 octobre 2026 ; à adapter au programme et à relire.",
+  "required_reviews": [
+    "alignment",
+    "answer_keys",
+    "language",
+    "accessibility"
+  ],
+  "retention_days": [
+    7,
+    30
+  ],
+  "reflection": {
+    "before": [
+      "Quelle méthode choisis-tu ?",
+      "Penses-tu réussir seul, avec un peu d’aide, ou ne sais-tu pas encore ?"
+    ],
+    "after": [
+      "Explique ta démarche.",
+      "Qu’as-tu changé ?",
+      "Peux-tu l’expliquer à une autre personne ?"
+    ]
+  },
+  "language_bridge": {
+    "status": "needs_local_authoring",
+    "instruction_language": null,
+    "target_language": null,
+    "familiar_text": null,
+    "target_text": null,
+    "rule": "Le professeur choisit les langues et fait relire les textes et les voix. Adapter la consigne ne doit pas remplacer la compétence ciblée."
+  },
+  "id": "primary-quantity",
+  "audiences": [
+    "child"
+  ],
+  "context": "Primaire — adapter au niveau réel observé",
+  "objective": {
+    "title": "Dénombrer une collection et relier quantité et nombre",
+    "success_criterion": "Réussir seul sur au moins trois collections différentes et montrer une correspondance terme à terme.",
+    "evidence_kind": "answer"
+  },
+  "quiz_drafts": [
+    {
+      "title": "Collection 3",
+      "statement": "Compte les ronds : ● ● ● ",
+      "choices": [
+        {
+          "text": "3",
+          "is_correct": true
+        },
+        {
+          "text": "4",
+          "is_correct": false
+        },
+        {
+          "text": "2",
+          "is_correct": false
+        },
+        {
+          "text": "5",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On associe un nombre à chaque rond une seule fois. Le dernier nombre prononcé est 3.",
+      "variant_role": "practice",
+      "status": "draft"
+    },
+    {
+      "title": "Collection 5",
+      "statement": "Compte les ronds : ● ● ● ● ● ",
+      "choices": [
+        {
+          "text": "5",
+          "is_correct": true
+        },
+        {
+          "text": "6",
+          "is_correct": false
+        },
+        {
+          "text": "4",
+          "is_correct": false
+        },
+        {
+          "text": "7",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On associe un nombre à chaque rond une seule fois. Le dernier nombre prononcé est 5.",
+      "variant_role": "diagnostic_baseline",
+      "status": "draft"
+    },
+    {
+      "title": "Collection 4",
+      "statement": "Compte les ronds : ● ● ● ● ",
+      "choices": [
+        {
+          "text": "4",
+          "is_correct": true
+        },
+        {
+          "text": "5",
+          "is_correct": false
+        },
+        {
+          "text": "3",
+          "is_correct": false
+        },
+        {
+          "text": "6",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On associe un nombre à chaque rond une seule fois. Le dernier nombre prononcé est 4.",
+      "variant_role": "diagnostic_contrast",
+      "status": "draft"
+    },
+    {
+      "title": "Collection 6",
+      "statement": "Compte les ronds : ● ● ● ● ● ● ",
+      "choices": [
+        {
+          "text": "6",
+          "is_correct": true
+        },
+        {
+          "text": "7",
+          "is_correct": false
+        },
+        {
+          "text": "5",
+          "is_correct": false
+        },
+        {
+          "text": "8",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On associe un nombre à chaque rond une seule fois. Le dernier nombre prononcé est 6.",
+      "variant_role": "validation",
+      "status": "draft"
+    },
+    {
+      "title": "Collection 8",
+      "statement": "Compte les ronds : ● ● ● ● ● ● ● ● ",
+      "choices": [
+        {
+          "text": "8",
+          "is_correct": true
+        },
+        {
+          "text": "9",
+          "is_correct": false
+        },
+        {
+          "text": "7",
+          "is_correct": false
+        },
+        {
+          "text": "10",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On associe un nombre à chaque rond une seule fois. Le dernier nombre prononcé est 8.",
+      "variant_role": "retention_7",
+      "status": "draft"
+    },
+    {
+      "title": "Collection 7",
+      "statement": "Compte les ronds : ● ● ● ● ● ● ● ",
+      "choices": [
+        {
+          "text": "7",
+          "is_correct": true
+        },
+        {
+          "text": "8",
+          "is_correct": false
+        },
+        {
+          "text": "6",
+          "is_correct": false
+        },
+        {
+          "text": "9",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On associe un nombre à chaque rond une seule fois. Le dernier nombre prononcé est 7.",
+      "variant_role": "retention_30",
+      "status": "draft"
+    }
+  ],
+  "diagnostic_design": {
+    "hypothesis": "language",
+    "comparison": "Comparer une consigne lue par l’enfant à une consigne expliquée dans une langue comprise, sur deux collections différentes de difficulté comparable.",
+    "observation": "Vérifier séparément le comptage, la compréhension de la consigne et la navigation."
+  },
+  "mission": {
+    "kind": "mission",
+    "title": "Préparer une collection hors écran",
+    "instructions": "Un adulte demande une quantité adaptée parmi 2 à 8 objets usuels. Prépare les objets, compte-les une seule fois chacun et explique comment tu vérifies. La confirmation de l’adulte décrit l’activité ; le professeur évalue la production.",
+    "rubric": [
+      {
+        "id": "correspondence",
+        "label": "Associe un nombre à chaque objet sans oubli ni double comptage",
+        "max_points": 2
+      },
+      {
+        "id": "quantity",
+        "label": "Prépare la quantité demandée",
+        "max_points": 2
+      },
+      {
+        "id": "explanation",
+        "label": "Explique ou montre sa vérification",
+        "max_points": 2
+      }
+    ],
+    "medium": "objects",
+    "materials": "Deux à huit objets courants, une feuille ou une ardoise si disponible.",
+    "expected_output": "Une collection contenant la quantité demandée, avec une explication personnelle du comptage.",
+    "self_check": [
+      "Chaque objet est compté une seule fois.",
+      "Le dernier nombre donne la quantité totale.",
+      "Je peux montrer ma vérification sans aide."
+    ],
+    "estimated_minutes": 10
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "schema": "anw-learning-cycle-design/1",
+  "status": "draft",
+  "official_curriculum": false,
+  "auto_publish": false,
+  "provenance": "Proposition originale de conception issue de la cartographie pédagogique du 9 octobre 2026 ; à adapter au programme et à relire.",
+  "required_reviews": [
+    "alignment",
+    "answer_keys",
+    "language",
+    "accessibility"
+  ],
+  "retention_days": [
+    7,
+    30
+  ],
+  "reflection": {
+    "before": [
+      "Quelle méthode choisis-tu ?",
+      "Penses-tu réussir seul, avec un peu d’aide, ou ne sais-tu pas encore ?"
+    ],
+    "after": [
+      "Explique ta démarche.",
+      "Qu’as-tu changé ?",
+      "Peux-tu l’expliquer à une autre personne ?"
+    ]
+  },
+  "language_bridge": {
+    "status": "needs_local_authoring",
+    "instruction_language": null,
+    "target_language": null,
+    "familiar_text": null,
+    "target_text": null,
+    "rule": "Le professeur choisit les langues et fait relire les textes et les voix. Adapter la consigne ne doit pas remplacer la compétence ciblée."
+  },
+  "id": "secondary-equation",
+  "audiences": [
+    "youth",
+    "adult"
+  ],
+  "context": "Secondaire — après vérification des prérequis",
+  "objective": {
+    "title": "Résoudre une équation du premier degré et vérifier la solution",
+    "success_criterion": "Isoler l’inconnue par des transformations correctes, donner la solution et vérifier par substitution sur des valeurs nouvelles.",
+    "evidence_kind": "reasoning"
+  },
+  "quiz_drafts": [
+    {
+      "title": "Équation 1",
+      "statement": "Résous 3x + 5 = 20. Quelle est la valeur de x ?",
+      "choices": [
+        {
+          "text": "5",
+          "is_correct": true
+        },
+        {
+          "text": "6",
+          "is_correct": false
+        },
+        {
+          "text": "4",
+          "is_correct": false
+        },
+        {
+          "text": "7",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On soustrait 5, puis on divise par 3. x = 5. Vérification : 3 × 5 + 5 = 20.",
+      "variant_role": "practice",
+      "status": "draft"
+    },
+    {
+      "title": "Équation 2",
+      "statement": "Résous 2x + 7 = 19. Quelle est la valeur de x ?",
+      "choices": [
+        {
+          "text": "6",
+          "is_correct": true
+        },
+        {
+          "text": "7",
+          "is_correct": false
+        },
+        {
+          "text": "5",
+          "is_correct": false
+        },
+        {
+          "text": "8",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On soustrait 7, puis on divise par 2. x = 6. Vérification : 2 × 6 + 7 = 19.",
+      "variant_role": "diagnostic_baseline",
+      "status": "draft"
+    },
+    {
+      "title": "Équation 3",
+      "statement": "Résous 4x + 1 = 25. Quelle est la valeur de x ?",
+      "choices": [
+        {
+          "text": "6",
+          "is_correct": true
+        },
+        {
+          "text": "7",
+          "is_correct": false
+        },
+        {
+          "text": "5",
+          "is_correct": false
+        },
+        {
+          "text": "8",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On soustrait 1, puis on divise par 4. x = 6. Vérification : 4 × 6 + 1 = 25.",
+      "variant_role": "diagnostic_contrast",
+      "status": "draft"
+    },
+    {
+      "title": "Équation 4",
+      "statement": "Résous 5x + 3 = 23. Quelle est la valeur de x ?",
+      "choices": [
+        {
+          "text": "4",
+          "is_correct": true
+        },
+        {
+          "text": "5",
+          "is_correct": false
+        },
+        {
+          "text": "3",
+          "is_correct": false
+        },
+        {
+          "text": "6",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On soustrait 3, puis on divise par 5. x = 4. Vérification : 5 × 4 + 3 = 23.",
+      "variant_role": "validation",
+      "status": "draft"
+    },
+    {
+      "title": "Équation 5",
+      "statement": "Résous 2x + 3 = 17. Quelle est la valeur de x ?",
+      "choices": [
+        {
+          "text": "7",
+          "is_correct": true
+        },
+        {
+          "text": "8",
+          "is_correct": false
+        },
+        {
+          "text": "6",
+          "is_correct": false
+        },
+        {
+          "text": "9",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On soustrait 3, puis on divise par 2. x = 7. Vérification : 2 × 7 + 3 = 17.",
+      "variant_role": "retention_7",
+      "status": "draft"
+    },
+    {
+      "title": "Équation 6",
+      "statement": "Résous 3x + 2 = 26. Quelle est la valeur de x ?",
+      "choices": [
+        {
+          "text": "8",
+          "is_correct": true
+        },
+        {
+          "text": "9",
+          "is_correct": false
+        },
+        {
+          "text": "7",
+          "is_correct": false
+        },
+        {
+          "text": "10",
+          "is_correct": false
+        }
+      ],
+      "explanation": "On soustrait 2, puis on divise par 3. x = 8. Vérification : 3 × 8 + 2 = 26.",
+      "variant_role": "retention_30",
+      "status": "draft"
+    }
+  ],
+  "diagnostic_design": {
+    "hypothesis": "method",
+    "comparison": "Deux équations de même structure avec des nombres nouveaux ; demander à l’élève de justifier chaque transformation.",
+    "observation": "Une mauvaise réponse seule ne distingue pas calcul, langue et méthode."
+  },
+  "mission": {
+    "kind": "mission",
+    "title": "Modéliser une situation par une équation",
+    "instructions": "Trois carnets identiques et des frais fixes de 150 FCFA coûtent 1 050 FCFA. Écris une équation, trouve le prix d’un carnet et vérifie le total. Explique ta démarche sans reprendre la correction d’un exercice précédent.",
+    "rubric": [
+      {
+        "id": "model",
+        "label": "Modélise correctement le coût total et précise le sens de l’inconnue",
+        "max_points": 2
+      },
+      {
+        "id": "solve",
+        "label": "Obtient le prix correct par des transformations justifiées",
+        "max_points": 2
+      },
+      {
+        "id": "check",
+        "label": "Vérifie la solution en calculant le coût total",
+        "max_points": 2
+      }
+    ],
+    "medium": "paper",
+    "materials": "Une feuille ou une ardoise et de quoi écrire.",
+    "expected_output": "Une équation justifiée représentant la situation, sa résolution écrite et une vérification du total.",
+    "self_check": [
+      "J’effectue la même opération des deux côtés.",
+      "Je vérifie la solution dans l’équation de départ.",
+      "Je peux expliquer les étapes sans regarder une correction."
+    ],
+    "estimated_minutes": 15
+  },
+  "warning": "Le quiz contrôle la réponse. La justification doit être évaluée séparément avec la grille ; un QCM ne valide pas le raisonnement.",
+  "teacher_reference": {
+    "equation": "3x + 150 = 1050",
+    "unit_price_fcfa": 300,
+    "verification": "3 × 300 + 150 = 1050",
+    "visibility": "Référence pour la relecture ; ne pas afficher sur la fiche apprenant."
+  }
+}

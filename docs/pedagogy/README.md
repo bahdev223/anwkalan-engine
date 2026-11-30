@@ -1,3 +1,9 @@
-# Pedagogical foundations
+# Fondements pédagogiques ANW KALAN
 
-This area will hold the actual ANW KALAN educational model, pedagogical methods, methodology, learning-cycle specifications, competency model, assessment criteria and adaptation rules. Each specification must distinguish established evidence, project hypotheses and experimental findings. Document intended learners, objectives, sequence, evidence of mastery, feedback, constraints, and evaluation protocol. Do not describe proposed methods as validated without evidence.
+- [Modèle et méthodologie V1](methodology.md)
+- [Maîtrise, rétention et révision](mastery.md)
+- [Décisions déterministes](learning-decision-v1.md)
+- [Évaluation et rubriques](assessment.md)
+- [Gabarits originaux](../../specifications/pedagogy/learning-cycle-v1)
+
+Le corpus distingue règles implémentées, propositions de conception et protocole de recherche. Aucune validation scientifique achevée n'est revendiquée. Les contrats de stockage, de permissions et de collecte restent privés.

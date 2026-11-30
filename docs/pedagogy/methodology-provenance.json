@@ -1,0 +1,25 @@
+{
+  "source_revision": "d9778aa2090621c48de2fb2cea6c844602c1b71a",
+  "files": [
+    {
+      "source": "shared/pedagogy/learning-cycle-v1/README.md",
+      "target": "specifications/pedagogy/learning-cycle-v1/README.md",
+      "source_blob": "204d254ede115df8a849d15886c1731ace60b2de"
+    },
+    {
+      "source": "shared/pedagogy/learning-cycle-v1/primary-quantity.json",
+      "target": "specifications/pedagogy/learning-cycle-v1/primary-quantity.json",
+      "source_blob": "19611a85b364a6400cac008c2c86dcf846248583"
+    },
+    {
+      "source": "shared/pedagogy/learning-cycle-v1/secondary-equation.json",
+      "target": "specifications/pedagogy/learning-cycle-v1/secondary-equation.json",
+      "source_blob": "6e2ff1ee1ee3ca99d44115381f8e06934b40dd28"
+    },
+    {
+      "source": "shared/pedagogy/learning-cycle-v1/functional-change.json",
+      "target": "specifications/pedagogy/learning-cycle-v1/functional-change.json",
+      "source_blob": "b3ab5543f5054974557831f34399f1d4c4459fe5"
+    }
+  ]
+}
