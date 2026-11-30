@@ -1,0 +1,35 @@
+{
+  "source_revision": "d9778aa2090621c48de2fb2cea6c844602c1b71a",
+  "files": [
+    {
+      "source": "learning/kll/integrity.py",
+      "target": "src/anwkalan_engine/kll/integrity.py",
+      "blob": "8425e5ddb2b2402ccfd42d6b5f40de64c8320fae"
+    },
+    {
+      "source": "learning/kll/runtime.py",
+      "target": "src/anwkalan_engine/kll/runtime.py",
+      "blob": "64e16b75d1a0ef33d90623b81a4cbeb325cbde36"
+    },
+    {
+      "source": "learning/kll/v2/runtime.py",
+      "target": "src/anwkalan_engine/kll/v2/runtime.py",
+      "blob": "c6f67ec6c5f5114634f91a65a041899fc117bd76"
+    },
+    {
+      "source": "learning/kll/v2/catalogue.py",
+      "target": "src/anwkalan_engine/kll/v2/catalogue.py",
+      "blob": "ddfa7abec94f3360f16b41c04050141118b11351"
+    },
+    {
+      "source": "learning/kll/v2/condition.py",
+      "target": "src/anwkalan_engine/kll/v2/condition.py",
+      "blob": "365857a47e0d98ecbbb2460b72d2a4138d79224e"
+    },
+    {
+      "source": "learning/kll/v2/errors.py",
+      "target": "src/anwkalan_engine/kll/v2/errors.py",
+      "blob": "ed89845f9d24a7d9a02b94e423184f01cd455ec8"
+    }
+  ]
+}
