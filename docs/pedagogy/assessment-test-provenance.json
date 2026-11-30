@@ -1,0 +1,39 @@
+{
+  "source_revision": "d9778aa2090621c48de2fb2cea6c844602c1b71a",
+  "files": [
+    {
+      "source": "learning/tests/test_assessment_engine.py",
+      "target": "tests/test_assessment_engine.py",
+      "source_blob": "335ac1931e888a7a056fb2227bc8ad770ad7e31c",
+      "modified": true
+    },
+    {
+      "source": "learning/tests/test_assessment_policy_engine.py",
+      "target": "tests/test_assessment_policy_engine.py",
+      "source_blob": "209ff1b17f7ff1048987a1bf94db0edaab1791aa",
+      "modified": true
+    },
+    {
+      "source": "learning/tests/test_math_assessment.py",
+      "target": "tests/test_math_assessment.py",
+      "source_blob": "f38edb4cd88c8248cffac5852cf031fbcba9dcc7",
+      "modified": true
+    },
+    {
+      "source": "learning/tests/test_math_radicals.py",
+      "target": "tests/test_math_radicals.py",
+      "source_blob": "2d1155a6ebbe08fc71bb18f23ba8e03df2e78a32",
+      "modified": true
+    },
+    {
+      "source": "learning/tests/test_rubric_engine.py",
+      "target": "tests/test_rubric_engine.py",
+      "source_blob": "4abb3270d611bda19de0b550cd51720bce873b63",
+      "modified": true
+    }
+  ],
+  "adaptations": [
+    "Relocate imports",
+    "Use standard unittest.TestCase instead of Django SimpleTestCase"
+  ]
+}
