@@ -154,6 +154,14 @@ def equivalent_math(left: Any, right: Any, *, allow_text_fallback: bool = True) 
     if not left_text or not right_text:
         return False
 
+    # Strict callers must not interpret a named function as a product of
+    # single-letter variables through the historical implicit multiplication.
+    if not allow_text_fallback:
+        for text in (left_text, right_text):
+            without_radicals = re.sub(r"(?i)\bsqrt\s*\(", "(", text)
+            if re.search(r"[A-Za-z]{2,}\s*\(", without_radicals):
+                return False
+
     if any("√" in text or "sqrt" in text.lower() for text in (left_text, right_text)):
         try:
             return parse_numeric_radicals(left_text) == parse_numeric_radicals(right_text)
