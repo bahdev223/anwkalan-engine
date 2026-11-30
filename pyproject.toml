@@ -10,6 +10,8 @@ dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "jsonschema>=4.23,<5"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10", "httpx>=0.27,<1"]
+documents = ["python-docx>=1.1,<2", "python-pptx>=1,<2", "lxml>=5,<7", "markdown-it-py>=3,<5"]
+pdf = ["PyMuPDF>=1.24,<2", "pdfplumber>=0.11,<1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -18,4 +20,4 @@ where = ["src"]
 anwkalan_engine = ["data/education/*.json", "data/studio/composition/v1/*.json"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "src/document_engine/tests"]
