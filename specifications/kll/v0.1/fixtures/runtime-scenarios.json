@@ -1,0 +1,7 @@
+[
+  {"name": "success", "current": "practice", "event": {"status": "correct"}, "state": {}, "expected": "finish"},
+  {"name": "generic failure", "current": "practice", "event": {"status": "incorrect"}, "state": {}, "expected": "hint"},
+  {"name": "diagnosed error", "current": "practice", "event": {"error": "ERROR.ADDITION.COMBINE"}, "state": {}, "expected": "remediation"},
+  {"name": "remediation return", "current": "remediation", "event": {}, "state": {}, "expected": "practice"},
+  {"name": "complete", "current": "finish", "event": {}, "state": {}, "expected": null}
+]

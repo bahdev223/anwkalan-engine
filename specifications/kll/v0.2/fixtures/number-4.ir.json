@@ -1,0 +1,410 @@
+{
+  "schema_version": "kalan.lesson.ir.v2",
+  "language_version": "0.2",
+  "source": {
+    "lesson_code": "ml.primary.math.number-4",
+    "lesson_version": 1
+  },
+  "policy": {
+    "decision_engine": "learning",
+    "version": "primary-mali-v1"
+  },
+  "curriculum": {
+    "country_pack": "ML",
+    "grade": "1",
+    "program_subject": "mathematics",
+    "primary_competency": "number.recognize_and_write.4",
+    "prerequisites": [
+      "count.to_3"
+    ]
+  },
+  "education": {
+    "system": "formal",
+    "country": "ML",
+    "curriculum": "ml.fundamental.v1",
+    "grade": "1",
+    "subject": "mathematics",
+    "competency": "number.recognize_and_write.4",
+    "pathway": "formal.ml.primary.grade_1",
+    "pathway_version": 1,
+    "policy_code": "standard_formal_v1"
+  },
+  "audience": {
+    "profiles": [
+      "child"
+    ]
+  },
+  "objectives": [
+    "recognize.quantity.4",
+    "trace.digit.4"
+  ],
+  "entry": "intro",
+  "nodes": {
+    "intro": {
+      "id": "intro",
+      "instruction": "SHOW",
+      "phase": "INTRODUCTION",
+      "message": "lesson.number_4.intro",
+      "asset": "image.mango",
+      "next": "listen"
+    },
+    "listen": {
+      "id": "listen",
+      "instruction": "PLAY",
+      "phase": "MODELING",
+      "asset": "audio.number_4.intro",
+      "next": "count_four"
+    },
+    "count_four": {
+      "id": "count_four",
+      "instruction": "ASK",
+      "phase": "GUIDED_PRACTICE",
+      "message": "lesson.number_4.count",
+      "capability": "count_objects",
+      "capability_version": 1,
+      "with": {
+        "quantity": 4,
+        "object_label": "mangue",
+        "asset": "image.mango"
+      },
+      "competency": "number.recognize_and_write.4",
+      "evidence_role": "PRACTICE",
+      "routes": [
+        {
+          "when": {
+            "fact": "outcome",
+            "operator": "equals",
+            "value": "correct"
+          },
+          "goto": "trace_four"
+        },
+        {
+          "otherwise": {
+            "goto": "help_count"
+          }
+        }
+      ],
+      "requested_capability": "count_objects",
+      "runtime": {
+        "evaluator": "exact_match",
+        "offline_policy": "core_offline",
+        "renderer": "web"
+      }
+    },
+    "help_count": {
+      "id": "help_count",
+      "instruction": "REMEDIATE",
+      "phase": "REVIEW",
+      "for_errors": [
+        "ERROR.COUNT.QUANTITY",
+        "ERROR.COUNT.DUPLICATED_OBJECT"
+      ],
+      "allowed_strategies": [
+        "GIVE_HINT",
+        "SHOW_EXAMPLE",
+        "RETRY"
+      ],
+      "return_to": "count_four"
+    },
+    "trace_four": {
+      "id": "trace_four",
+      "instruction": "DO",
+      "phase": "INDEPENDENT_PRACTICE",
+      "capability": "trace_number",
+      "capability_version": 1,
+      "with": {
+        "number": "4",
+        "guidance": "strong",
+        "attempts": 3,
+        "show_demo": true
+      },
+      "competency": "number.recognize_and_write.4",
+      "evidence_role": "ASSESSMENT",
+      "routes": [
+        {
+          "when": {
+            "all": [
+              {
+                "fact": "outcome",
+                "operator": "equals",
+                "value": "correct"
+              },
+              {
+                "fact": "score",
+                "operator": "greater_or_equal",
+                "value": 0.8
+              }
+            ]
+          },
+          "goto": "assess"
+        },
+        {
+          "otherwise": {
+            "goto": "help_trace"
+          }
+        }
+      ],
+      "requested_capability": "trace_number",
+      "runtime": {
+        "evaluator": "stroke_completion",
+        "offline_policy": "core_offline",
+        "renderer": "web"
+      }
+    },
+    "help_trace": {
+      "id": "help_trace",
+      "instruction": "REMEDIATE",
+      "phase": "REVIEW",
+      "for_errors": [
+        "ERROR.TRACE.SHAPE",
+        "ERROR.TRACE.DIRECTION"
+      ],
+      "allowed_strategies": [
+        "SHOW_EXAMPLE",
+        "EASIER_ACTIVITY",
+        "RETRY"
+      ],
+      "return_to": "trace_four"
+    },
+    "assess": {
+      "id": "assess",
+      "instruction": "EVALUATE",
+      "phase": "MASTERY_CHECK",
+      "competency": "number.recognize_and_write.4",
+      "evidence_role": "ASSESSMENT",
+      "evaluator": "learning",
+      "next": "mastery_branch"
+    },
+    "mastery_branch": {
+      "id": "mastery_branch",
+      "instruction": "BRANCH",
+      "phase": "MASTERY_CHECK",
+      "routes": [
+        {
+          "when": {
+            "fact": "skill.status",
+            "operator": "equals",
+            "value": "acquired"
+          },
+          "goto": "checkpoint"
+        },
+        {
+          "otherwise": {
+            "goto": "repeat_practice"
+          }
+        }
+      ]
+    },
+    "repeat_practice": {
+      "id": "repeat_practice",
+      "instruction": "REPEAT",
+      "phase": "REVIEW",
+      "target": "count_four",
+      "maximum": 2,
+      "next": "checkpoint"
+    },
+    "checkpoint": {
+      "id": "checkpoint",
+      "instruction": "CHECKPOINT",
+      "phase": "CELEBRATION",
+      "save": [
+        "number.recognize_and_write.4"
+      ],
+      "next": "finish"
+    },
+    "finish": {
+      "id": "finish",
+      "instruction": "COMPLETE",
+      "phase": "CELEBRATION",
+      "result": "lesson_complete"
+    }
+  },
+  "edges": [
+    {
+      "from": "intro",
+      "kind": "next",
+      "to": "listen"
+    },
+    {
+      "from": "listen",
+      "kind": "next",
+      "to": "count_four"
+    },
+    {
+      "from": "count_four",
+      "kind": "conditional",
+      "condition": {
+        "fact": "outcome",
+        "operator": "equals",
+        "value": "correct"
+      },
+      "to": "trace_four"
+    },
+    {
+      "from": "count_four",
+      "kind": "otherwise",
+      "to": "help_count"
+    },
+    {
+      "from": "help_count",
+      "kind": "return",
+      "to": "count_four"
+    },
+    {
+      "from": "trace_four",
+      "kind": "conditional",
+      "condition": {
+        "all": [
+          {
+            "fact": "outcome",
+            "operator": "equals",
+            "value": "correct"
+          },
+          {
+            "fact": "score",
+            "operator": "greater_or_equal",
+            "value": 0.8
+          }
+        ]
+      },
+      "to": "assess"
+    },
+    {
+      "from": "trace_four",
+      "kind": "otherwise",
+      "to": "help_trace"
+    },
+    {
+      "from": "help_trace",
+      "kind": "return",
+      "to": "trace_four"
+    },
+    {
+      "from": "assess",
+      "kind": "next",
+      "to": "mastery_branch"
+    },
+    {
+      "from": "mastery_branch",
+      "kind": "conditional",
+      "condition": {
+        "fact": "skill.status",
+        "operator": "equals",
+        "value": "acquired"
+      },
+      "to": "checkpoint"
+    },
+    {
+      "from": "mastery_branch",
+      "kind": "otherwise",
+      "to": "repeat_practice"
+    },
+    {
+      "from": "repeat_practice",
+      "kind": "next",
+      "to": "checkpoint"
+    },
+    {
+      "from": "repeat_practice",
+      "kind": "repeat",
+      "to": "count_four"
+    },
+    {
+      "from": "checkpoint",
+      "kind": "next",
+      "to": "finish"
+    }
+  ],
+  "required_capabilities": [
+    "count_objects@1",
+    "trace_number@1"
+  ],
+  "required_messages": [
+    "lesson.number_4.count",
+    "lesson.number_4.intro"
+  ],
+  "required_assets": [
+    "audio.number_4.intro",
+    "image.mango"
+  ],
+  "messages": {
+    "lesson.number_4.intro": {
+      "text_key": "lesson.number_4.intro",
+      "fallback_text": "Aujourd'hui, nous allons découvrir le nombre quatre.",
+      "audio_asset": "audio.number_4.intro",
+      "human_validated": true,
+      "allow_ai_rephrase": false
+    },
+    "lesson.number_4.count": {
+      "text_key": "lesson.number_4.count",
+      "fallback_text": "Compte les mangues, puis choisis le bon nombre.",
+      "human_validated": true,
+      "allow_ai_rephrase": true
+    }
+  },
+  "assets": {
+    "image.mango": {
+      "path": "primary/games/mangue.svg",
+      "mime_type": "image/svg+xml",
+      "offline_ready": true,
+      "bytes": 2061,
+      "sha256": "9e99c8a8c86ffb6fa171913ce415afa71313ef07cf7b8d322f54b28106debc97"
+    },
+    "audio.number_4.intro": {
+      "path": "coursepacks/ml-primary/audio/number-4-intro.ogg",
+      "mime_type": "audio/ogg",
+      "offline_ready": true,
+      "human_validated": true,
+      "bytes": 18432,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "completion": {
+    "required_competencies": [
+      "number.recognize_and_write.4"
+    ],
+    "evidence_policy": "server_verified",
+    "on_success": "lesson_complete",
+    "on_incomplete": "resume_later"
+  },
+  "offline_manifest": {
+    "lesson": "ml.primary.math.number-4",
+    "lesson_version": 1,
+    "education": {
+      "system": "formal",
+      "pathway": "formal.ml.primary.grade_1",
+      "pathway_version": 1
+    },
+    "required": true,
+    "capabilities": [
+      "count_objects@1",
+      "trace_number@1"
+    ],
+    "assets": [
+      {
+        "id": "audio.number_4.intro",
+        "path": "coursepacks/ml-primary/audio/number-4-intro.ogg",
+        "mime_type": "audio/ogg",
+        "offline_ready": true,
+        "human_validated": true,
+        "bytes": 18432,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "id": "image.mango",
+        "path": "primary/games/mangue.svg",
+        "mime_type": "image/svg+xml",
+        "offline_ready": true,
+        "bytes": 2061,
+        "sha256": "9e99c8a8c86ffb6fa171913ce415afa71313ef07cf7b8d322f54b28106debc97"
+      }
+    ],
+    "estimated_storage": 20493,
+    "manifest_sha256": "aed0440a6f88b950d8c030b78e13bf9b6fa700959ba6e4142a35c30e13d6ca28"
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "source_sha256": "782002fc4df1f9c105bbdb12ba4437b855f229edbffda4946d5ccc91e84b9d17",
+    "payload_sha256": "3ecdaeb732e793ad70631835cc2098453a2ba436b254c78e0e9f8087d6ca04f0"
+  }
+}

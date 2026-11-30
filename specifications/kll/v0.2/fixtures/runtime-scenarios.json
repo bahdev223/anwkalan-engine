@@ -1,0 +1,12 @@
+{"scenarios":[{"name":"réussite après remédiation et décision serveur","events":[
+  {"event":{"type":"CONTINUE"},"expect_node":"listen"},
+  {"event":{"type":"CONTINUE"},"expect_node":"count_four"},
+  {"event":{"type":"RESULT","facts":{"outcome":"incorrect","error_codes":["ERROR.COUNT.DUPLICATED_OBJECT"]}},"expect_node":"help_count"},
+  {"event":{"type":"DECISION","strategy":"GIVE_HINT"},"expect_node":"count_four"},
+  {"event":{"type":"RESULT","facts":{"outcome":"correct","score":1}},"expect_node":"trace_four"},
+  {"event":{"type":"RESULT","facts":{"outcome":"correct","score":0.9}},"expect_node":"assess"},
+  {"event":{"type":"RESULT","facts":{"outcome":"correct","score":0.9}},"expect_node":"mastery_branch","expect_effect":"decision_required"},
+  {"trusted_facts":{"skill.status":"acquired","skill.mastery":0.9},"event":{"type":"CONTINUE"},"expect_node":"checkpoint"},
+  {"event":{"type":"CONTINUE"},"expect_node":"finish"},
+  {"event":{"type":"CONTINUE"},"expect_node":"finish","expect_completed":true}
+]}]}
