@@ -1,0 +1,31 @@
+{
+  "language":"kalan.lesson","language_version":"0.2",
+  "lesson":{"code":"ml.primary.math.number-4","version":1,"title_key":"lesson.number_4.title","estimated_minutes":8},
+  "curriculum":{"country_pack":"ML","grade":"1","program_subject":"mathematics","primary_competency":"number.recognize_and_write.4","prerequisites":["count.to_3"]},
+  "pedagogy":{"decision_engine":"learning","policy_version":"primary-mali-v1","objectives":["recognize.quantity.4","trace.digit.4"]},
+  "education":{"system":"formal","country":"ML","curriculum":"ml.fundamental.v1","grade":"1","subject":"mathematics","competency":"number.recognize_and_write.4","pathway":"formal.ml.primary.grade_1","pathway_version":1,"policy_code":"standard_formal_v1"},
+  "audience":{"profiles":["child"]},
+  "messages":{
+    "lesson.number_4.intro":{"text_key":"lesson.number_4.intro","fallback_text":"Aujourd'hui, nous allons découvrir le nombre quatre.","audio_asset":"audio.number_4.intro","human_validated":true,"allow_ai_rephrase":false},
+    "lesson.number_4.count":{"text_key":"lesson.number_4.count","fallback_text":"Compte les mangues, puis choisis le bon nombre.","human_validated":true,"allow_ai_rephrase":true}
+  },
+  "assets":{
+    "image.mango":{"path":"primary/games/mangue.svg","mime_type":"image/svg+xml","offline_ready":true,"bytes":2061,"sha256":"9e99c8a8c86ffb6fa171913ce415afa71313ef07cf7b8d322f54b28106debc97"},
+    "audio.number_4.intro":{"path":"coursepacks/ml-primary/audio/number-4-intro.ogg","mime_type":"audio/ogg","offline_ready":true,"human_validated":true,"bytes":18432,"sha256":"0000000000000000000000000000000000000000000000000000000000000000"}
+  },
+  "flow":{"entry":"intro","nodes":[
+    {"id":"intro","instruction":"SHOW","phase":"INTRODUCTION","message":"lesson.number_4.intro","asset":"image.mango","next":"listen"},
+    {"id":"listen","instruction":"PLAY","phase":"MODELING","asset":"audio.number_4.intro","next":"count_four"},
+    {"id":"count_four","instruction":"ASK","phase":"GUIDED_PRACTICE","message":"lesson.number_4.count","capability":"count_objects","capability_version":1,"with":{"quantity":4,"object_label":"mangue","asset":"image.mango"},"competency":"number.recognize_and_write.4","evidence_role":"PRACTICE","routes":[{"when":{"fact":"outcome","operator":"equals","value":"correct"},"goto":"trace_four"},{"otherwise":{"goto":"help_count"}}]},
+    {"id":"help_count","instruction":"REMEDIATE","phase":"REVIEW","for_errors":["ERROR.COUNT.QUANTITY","ERROR.COUNT.DUPLICATED_OBJECT"],"allowed_strategies":["GIVE_HINT","SHOW_EXAMPLE","RETRY"],"return_to":"count_four"},
+    {"id":"trace_four","instruction":"DO","phase":"INDEPENDENT_PRACTICE","capability":"trace_number","capability_version":1,"with":{"number":"4","guidance":"strong","attempts":3,"show_demo":true},"competency":"number.recognize_and_write.4","evidence_role":"ASSESSMENT","routes":[{"when":{"all":[{"fact":"outcome","operator":"equals","value":"correct"},{"fact":"score","operator":"greater_or_equal","value":0.8}]},"goto":"assess"},{"otherwise":{"goto":"help_trace"}}]},
+    {"id":"help_trace","instruction":"REMEDIATE","phase":"REVIEW","for_errors":["ERROR.TRACE.SHAPE","ERROR.TRACE.DIRECTION"],"allowed_strategies":["SHOW_EXAMPLE","EASIER_ACTIVITY","RETRY"],"return_to":"trace_four"},
+    {"id":"assess","instruction":"EVALUATE","phase":"MASTERY_CHECK","competency":"number.recognize_and_write.4","evidence_role":"ASSESSMENT","evaluator":"learning","next":"mastery_branch"},
+    {"id":"mastery_branch","instruction":"BRANCH","phase":"MASTERY_CHECK","routes":[{"when":{"fact":"skill.status","operator":"equals","value":"acquired"},"goto":"checkpoint"},{"otherwise":{"goto":"repeat_practice"}}]},
+    {"id":"repeat_practice","instruction":"REPEAT","phase":"REVIEW","target":"count_four","maximum":2,"next":"checkpoint"},
+    {"id":"checkpoint","instruction":"CHECKPOINT","phase":"CELEBRATION","save":["number.recognize_and_write.4"],"next":"finish"},
+    {"id":"finish","instruction":"COMPLETE","phase":"CELEBRATION","result":"lesson_complete"}
+  ]},
+  "completion":{"required_competencies":["number.recognize_and_write.4"],"evidence_policy":"server_verified","on_success":"lesson_complete","on_incomplete":"resume_later"},
+  "offline":{"required":true,"maximum_bytes":262144}
+}

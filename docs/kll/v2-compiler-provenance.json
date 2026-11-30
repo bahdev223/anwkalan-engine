@@ -1,0 +1,53 @@
+{
+  "source_revision": "d9778aa2090621c48de2fb2cea6c844602c1b71a",
+  "files": [
+    {
+      "source": "learning/kll/v2/compiler.py",
+      "target": "src/anwkalan_engine/kll/v2/compiler.py",
+      "source_blob": "84e1998080bd170cd9cf28e53b67d5176d8cb2b4",
+      "modified": true
+    },
+    {
+      "source": "learning/kll/v2/validator.py",
+      "target": "src/anwkalan_engine/kll/v2/validator.py",
+      "source_blob": "61e87aa555fffbe6130288f314c127e880af3cf5",
+      "modified": true
+    },
+    {
+      "source": "learning/kll/v2/scene.py",
+      "target": "src/anwkalan_engine/kll/v2/scene.py",
+      "source_blob": "ea3be65e4765a81550b8d07c470f224e08882fef",
+      "modified": false
+    },
+    {
+      "source": "learning/kll/v2/composition.py",
+      "target": "src/anwkalan_engine/kll/v2/composition.py",
+      "source_blob": "e4d823d6e464eef4df1d52e698c39e2ac9512552",
+      "modified": true
+    },
+    {
+      "source": "education/policies.py",
+      "target": "src/anwkalan_engine/pathway_policies.py",
+      "source_blob": "dc0f344e22be11ffb3acbd7b7b030738860b15d0",
+      "modified": true
+    },
+    {
+      "source": "shared/education/pathway-policies.v1.json",
+      "target": "src/anwkalan_engine/data/education/pathway-policies.v1.json",
+      "source_blob": "59a409a3a170b5a14cbd83ded8b61eb3a5b6b194",
+      "modified": false
+    },
+    {
+      "source": "shared/studio/composition/v1/schema.json",
+      "target": "src/anwkalan_engine/data/studio/composition/v1/schema.json",
+      "source_blob": "0c245991ff6034d329a0a4fc30ffde856a877ae2",
+      "modified": false
+    },
+    {
+      "source": "shared/kll/v0.2/fixtures/number-4.kll.json",
+      "target": "specifications/kll/v0.2/fixtures/number-4.kll.json",
+      "source_blob": "228570e48dde74b7e68b66d08b1e324b66ed8b1a",
+      "modified": false
+    }
+  ]
+}
