@@ -1,0 +1,42 @@
+{
+  "source_revision": "d9778aa2090621c48de2fb2cea6c844602c1b71a",
+  "files": [
+    {
+      "source": "learning/capabilities.py",
+      "target": "src/anwkalan_engine/capabilities.py",
+      "source_blob": "dae530321391d719e674961367de5d56b66734db",
+      "modified": true
+    },
+    {
+      "source": "learning/runtime.py",
+      "target": "src/anwkalan_engine/capability_runtime.py",
+      "source_blob": "a155e286d2b9f15dca7eef6fed2bc36a82f36d2a",
+      "modified": false
+    },
+    {
+      "source": "learning/kll/compiler.py",
+      "target": "src/anwkalan_engine/kll/compiler.py",
+      "source_blob": "c79c45d70b2ff91c3366cf3717a2ff26a4ff0612",
+      "modified": true
+    },
+    {
+      "source": "learning/kll/contracts.py",
+      "target": "src/anwkalan_engine/kll/contracts.py",
+      "source_blob": "6b9fb168addbaccd5d883315340b6d9834f4cdc6",
+      "modified": false
+    },
+    {
+      "source": "learning/kll/validator.py",
+      "target": "src/anwkalan_engine/kll/validator.py",
+      "source_blob": "aa08124f33501dc37ecebb4157086bdb1cc9ec0f",
+      "modified": false
+    },
+    {
+      "source": "shared/kll/v0.1/fixtures/lesson-reference.json",
+      "target": "specifications/kll/v0.1/fixtures/lesson-reference.json",
+      "source_blob": "6d058aca21dedc8061d50de05ce5082258a0323d",
+      "modified": false
+    }
+  ],
+  "activity_type_source": "learning/models.py"
+}

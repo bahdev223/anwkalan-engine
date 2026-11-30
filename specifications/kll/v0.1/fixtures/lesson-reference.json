@@ -1,0 +1,19 @@
+{
+  "language": "kalan.lesson",
+  "version": "0.1",
+  "lesson": {"id": "ml.primary.3.math.addition.001", "title": "Additionner deux groupes de mangues"},
+  "curriculum": {"country": "ML", "grade": "3", "subject": "mathematics", "competency": "addition.simple"},
+  "objectives": ["understand.combine_groups", "solve.addition_under_10"],
+  "prerequisites": ["count.to_10"],
+  "resources": {"assets": [{"id": "mango.object", "path": "images/mango.webp", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "bytes": 48000}], "locales": ["fr", "bm"]},
+  "variables": {"last_error": ""},
+  "flow": [
+    {"id": "demo", "op": "SHOW", "use": "addition_objects", "with": {"left": 2, "right": 3, "object_label": "mangue", "asset": "mango.object"}, "next": "practice"},
+    {"id": "practice", "op": "DO", "use": "addition_objects", "with": {"left": 2, "right": 4, "object_label": "mangue", "asset": "mango.object"}, "evaluate": {"correct": "finish", "incorrect": "hint"}, "on_error": {"ERROR.ADDITION.COMBINE": "remediation", "default": "hint"}},
+    {"id": "hint", "op": "REMEDIATE", "use": "count_objects", "with": {"quantity": 6, "object_label": "mangue", "asset": "mango.object"}, "next": "practice"},
+    {"id": "remediation", "op": "REMEDIATE", "use": "count_objects", "with": {"quantity": 6, "object_label": "mangue", "asset": "mango.object"}, "next": "practice"},
+    {"id": "finish", "op": "COMPLETE"}
+  ],
+  "completion": {"minimum_successes": 3, "required_objectives": ["understand.combine_groups", "solve.addition_under_10"], "evidence_policy": "server_verified"},
+  "policy": {"decision_engine": "learning", "profile": "standard", "version": "primary-mali-v1"}
+}
