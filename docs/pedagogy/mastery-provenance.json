@@ -1,0 +1,30 @@
+{
+  "source_revision": "d9778aa2090621c48de2fb2cea6c844602c1b71a",
+  "files": [
+    {
+      "source": "learning/maitrise.py",
+      "target": "src/anwkalan_engine/pedagogy/maitrise.py",
+      "source_blob": "52d0da977e8534e3ac80edc736ba7518a8b690db",
+      "modified": false
+    },
+    {
+      "source": "learning/tests_maitrise.py",
+      "target": "tests/test_mastery.py",
+      "source_blob": "f938524280560e5a033b5ff0bf892c337d1c23cb",
+      "modified": true
+    },
+    {
+      "source": "learning/progression.py",
+      "target": "src/anwkalan_engine/pedagogy/progression.py",
+      "source_blob": "7718cf2e3a69c38de93f35b8c6862b6e9617bbed",
+      "modified": false
+    },
+    {
+      "source": "learning/modeles_de_lecon.py",
+      "target": "src/anwkalan_engine/pedagogy/lesson_models.py",
+      "source_blob": "ccb262b92c760c663c04e1b893f112d8fc5f6999",
+      "modified": true,
+      "extracted": "MODELES only; database adapter stays private"
+    }
+  ]
+}
