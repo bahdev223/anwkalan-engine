@@ -146,8 +146,8 @@ def _normalize_equation(poly: Polynomial) -> Polynomial:
     return normalized
 
 
-def equivalent_math(left: Any, right: Any) -> bool:
-    """Équivalence exacte pour le sous-ensemble mathématique V1."""
+def equivalent_math(left: Any, right: Any, *, allow_text_fallback: bool = True) -> bool:
+    """Équivalence mathématique V1. Disable legacy text fallback for strict callers."""
 
     left_text = "" if left is None else str(left).strip()
     right_text = "" if right is None else str(right).strip()
@@ -172,7 +172,7 @@ def equivalent_math(left: Any, right: Any) -> bool:
             return _normalize_equation(left_poly) == _normalize_equation(right_poly)
         return _parse_expression(left_text) == _parse_expression(right_text)
     except MathExpressionError:
-        return _clean(left_text).lower() == _clean(right_text).lower()
+        return allow_text_fallback and _clean(left_text).lower() == _clean(right_text).lower()
 
 
 def _step_expression(step: Any) -> str:
