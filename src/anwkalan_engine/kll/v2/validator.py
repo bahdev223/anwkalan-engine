@@ -17,10 +17,11 @@ from .condition import validate_condition
 from .errors import fail
 from .composition import validate_composition, composition_assets
 from .scene import validate_scene, scene_asset_ids
+from .science import validate_science_blocks, storage_bytes, MAX_BLOCKS_PER_LESSON
 
 
 ROOT_FIELDS = {"language", "language_version", "lesson", "curriculum", "pedagogy", "education", "audience", "context", "language_policy", "messages", "assets", "flow", "completion", "offline"}
-NODE_ALLOWED = {"composition", "id", "instruction", "phase", "evidence_role", "message", "asset", "next", "capability", "capability_version", "with", "competency", "routes", "evaluator", "target", "maximum", "for_errors", "allowed_strategies", "return_to", "save", "duration_ms", "result", "audio", "scene"}
+NODE_ALLOWED = {"composition", "id", "instruction", "phase", "evidence_role", "message", "asset", "next", "capability", "capability_version", "with", "competency", "routes", "evaluator", "target", "maximum", "for_errors", "allowed_strategies", "return_to", "save", "duration_ms", "result", "audio", "scene", "science"}
 ID = re.compile(r"^[a-z0-9][a-z0-9._-]{1,159}$")
 ERROR = re.compile(r"^ERROR\.[A-Z0-9_]+(?:\.[A-Z0-9_]+)+$")
 SHA256 = re.compile(r"^[a-f0-9]{64}$")
@@ -361,6 +362,8 @@ def validate_source(source, *, registry=None, asset_root=None, require_physical_
     if not isinstance(nodes, list) or not nodes:
         fail("KLL2-E002", "$.flow.nodes", "Liste non vide obligatoire.")
     by_id = {}
+    science_count = 0
+    science_bytes = 0
     for index, node in enumerate(nodes):
         path = f"$.flow.nodes[{index}]"
         _closed(node, NODE_ALLOWED, path)
@@ -392,6 +395,12 @@ def validate_source(source, *, registry=None, asset_root=None, require_physical_
             validate_composition(node["composition"], instruction, assets)
         if "scene" in node:
             validate_scene(node["scene"], instruction, assets)
+        if "science" in node:
+            ids = validate_science_blocks(node["science"], instruction, f"{path}.science")
+            science_count += len(ids)
+            if science_count > MAX_BLOCKS_PER_LESSON:
+                fail("KLL2-SCI001", path, "Trop de composants scientifiques dans la leçon.")
+            science_bytes += storage_bytes(node["science"])
         if "audio" in node:
             _validate_node_audio(node["audio"], instruction, f"{path}.audio")
         role = node.get("evidence_role", "NONE")
@@ -480,7 +489,7 @@ def validate_source(source, *, registry=None, asset_root=None, require_physical_
         for key in required_assets:
             if not assets[key]["offline_ready"]:
                 fail("KLL2-E060", f"$.assets.{key}", "Ressource non disponible offline.")
-        total = sum(assets[key]["bytes"] for key in required_assets)
+        total = sum(assets[key]["bytes"] for key in required_assets) + science_bytes
         if total > offline["maximum_bytes"]:
             fail("KLL2-E060", "$.offline.maximum_bytes", f"Budget dépassé : {total} octets.")
 

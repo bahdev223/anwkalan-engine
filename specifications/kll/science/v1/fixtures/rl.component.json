@@ -1,0 +1,55 @@
+{
+  "schema": "kll.science.component.v1",
+  "id": "circuit_rl",
+  "kind": "circuit",
+  "mode": "exercise",
+  "title": "Circuit RL : régler la résistance et l’inductance",
+  "prompt": "Configurer un courant permanent de 300 mA et une constante de temps de 40 ms.",
+  "config": {
+    "components": [
+      {
+        "id": "G1",
+        "type": "dc_source",
+        "value": 6
+      },
+      {
+        "id": "R1",
+        "type": "resistor",
+        "value": 30
+      },
+      {
+        "id": "L1",
+        "type": "inductor",
+        "value": 0.4
+      }
+    ],
+    "connections": [
+      [
+        "G1.positive",
+        "R1.a"
+      ],
+      [
+        "R1.b",
+        "L1.a"
+      ],
+      [
+        "L1.b",
+        "G1.negative"
+      ]
+    ]
+  },
+  "controls": [
+    {
+      "field": "R1.value",
+      "min": 10,
+      "max": 60,
+      "step": 5
+    },
+    {
+      "field": "L1.value",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.1
+    }
+  ]
+}

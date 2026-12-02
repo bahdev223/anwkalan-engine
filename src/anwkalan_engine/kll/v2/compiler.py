@@ -8,6 +8,8 @@ from ..integrity import sha256_payload
 from .validator import targets, validate_source
 from .scene import scene_asset_ids
 from .composition import composition_assets
+from .science import FEATURE, CONTRACT, compiled_blocks, storage_bytes
+from .errors import fail
 
 
 def _fallback_config(capability, config):
@@ -65,11 +67,19 @@ def compile_lesson(
     capabilities = set()
     required_messages = set()
     required_assets = set()
+    science_bytes = 0
+    science_required = False
 
     for raw in source["flow"]["nodes"]:
         node = deepcopy(raw)
         required_assets.update(scene_asset_ids(node))
         if "composition" in node: required_assets.update(composition_assets(node["composition"]))
+        if "science" in node:
+            if renderer != "web" or FEATURE not in device.features:
+                fail("KLL2-SCI004", f"$.flow.nodes.{node['id']}.science", "Renderer scientifique v1 non déclaré.")
+            node["science_ir"] = compiled_blocks(node["science"])
+            science_bytes += storage_bytes(node["science"], node["science_ir"])
+            science_required = True
         if node["instruction"] in {"DO", "ASK"}:
             requested, executable, config = _resolve(registry, node, device, renderer)
             node["requested_capability"] = requested.key
@@ -112,8 +122,11 @@ def compile_lesson(
             {"id": asset_id, **source["assets"][asset_id]}
             for asset_id in asset_ids
         ],
-        "estimated_storage": sum(source["assets"][asset_id]["bytes"] for asset_id in asset_ids),
+        "estimated_storage": sum(source["assets"][asset_id]["bytes"] for asset_id in asset_ids) + science_bytes,
     }
+    if science_required:
+        manifest_base["science_contracts"] = [CONTRACT]
+        manifest_base["required_features"] = [FEATURE]
     offline_manifest = {**manifest_base, "manifest_sha256": sha256_payload(manifest_base)}
     unsigned = {
         "schema_version": "kalan.lesson.ir.v2",
@@ -141,6 +154,8 @@ def compile_lesson(
         "completion": source["completion"],
         "offline_manifest": offline_manifest,
     }
+    if science_required:
+        unsigned["required_science_contracts"] = [CONTRACT]
     if source.get("context") is not None:
         unsigned["context"] = source["context"]
     if source.get("language_policy") is not None:

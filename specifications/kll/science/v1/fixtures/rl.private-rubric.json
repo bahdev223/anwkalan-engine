@@ -1,0 +1,16 @@
+[
+  {
+    "metric": "steady_current",
+    "target": 0.3,
+    "unit": "A",
+    "abs_tolerance": 0.0001,
+    "points": 5
+  },
+  {
+    "metric": "time_constant",
+    "target": 0.04,
+    "unit": "s",
+    "abs_tolerance": 0.0001,
+    "points": 5
+  }
+]
