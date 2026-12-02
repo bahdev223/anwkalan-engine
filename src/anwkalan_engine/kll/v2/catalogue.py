@@ -31,6 +31,7 @@ REMEDIATION_STRATEGIES = frozenset({
 })
 POLICIES = frozenset({
     "primary-mali-v1", "secondary-core-v1", "adult-functional-bilingual-v1",
+    "higher-education-advisory-v1",
 })
 NODE_FIELDS = {
     "SHOW": {"message", "next"}, "PLAY": {"asset", "next"},
