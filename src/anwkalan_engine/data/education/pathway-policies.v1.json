@@ -1,10 +1,55 @@
 {
   "version": "1",
   "policies": [
-    {"code": "standard_formal_v1", "education_system": "formal", "allowed_audiences": ["child", "adolescent"]},
-    {"code": "formal_secondary_v1", "education_system": "formal", "allowed_audiences": ["adolescent"]},
-    {"code": "standard_nonformal_v1", "education_system": "non_formal", "allowed_audiences": ["child", "adolescent", "adult"]},
-    {"code": "adult_functional_v1", "education_system": "non_formal", "allowed_audiences": ["adult"], "requires_functional_goal": true, "requires_context": true, "requires_language_policy": true},
-    {"code": "school_bridge_v1", "education_system": "non_formal", "allowed_audiences": ["adolescent", "adult"]}
+    {
+      "code": "standard_formal_v1",
+      "education_system": "formal",
+      "allowed_audiences": [
+        "child",
+        "adolescent"
+      ]
+    },
+    {
+      "code": "formal_secondary_v1",
+      "education_system": "formal",
+      "allowed_audiences": [
+        "adolescent"
+      ]
+    },
+    {
+      "code": "standard_nonformal_v1",
+      "education_system": "non_formal",
+      "allowed_audiences": [
+        "child",
+        "adolescent",
+        "adult"
+      ]
+    },
+    {
+      "code": "adult_functional_v1",
+      "education_system": "non_formal",
+      "allowed_audiences": [
+        "adult"
+      ],
+      "requires_functional_goal": true,
+      "requires_context": true,
+      "requires_language_policy": true
+    },
+    {
+      "code": "school_bridge_v1",
+      "education_system": "non_formal",
+      "allowed_audiences": [
+        "adolescent",
+        "adult"
+      ]
+    },
+    {
+      "code": "formal_higher_education_draft_v1",
+      "education_system": "formal",
+      "allowed_audiences": [
+        "adolescent",
+        "adult"
+      ]
+    }
   ]
 }
