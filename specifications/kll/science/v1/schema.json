@@ -1,0 +1,426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KLL Scientific Component v1",
+  "description": "Structural authoring contract. The reference compiler additionally validates topology, controls, bounds and semantic constraints.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "kll.science.component.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+    },
+    "kind": {
+      "enum": [
+        "circuit",
+        "function",
+        "triangle"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "demonstration",
+        "exploration",
+        "exercise",
+        "assessment",
+        "exam",
+        "remediation"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "config": {
+      "type": "object"
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "field",
+          "min",
+          "max",
+          "step"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 12
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "kind",
+    "mode",
+    "title",
+    "prompt",
+    "config",
+    "controls"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "circuit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "type": "object",
+            "properties": {
+              "components": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+                        },
+                        "type": {
+                          "const": "dc_source"
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0.1,
+                          "maximum": 24
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+                        },
+                        "type": {
+                          "const": "resistor"
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 10000
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+                        },
+                        "type": {
+                          "const": "inductor"
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0.001,
+                          "maximum": 10
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+                        },
+                        "type": {
+                          "const": "capacitor"
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 1e-7,
+                          "maximum": 0.01
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "minItems": 2,
+                "maxItems": 4
+              },
+              "connections": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}\\.(positive|negative|a|b)$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 2,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "components",
+              "connections"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "function"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "const": "quadratic"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": -5,
+                            "maximum": -0.1
+                          },
+                          {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 5
+                          }
+                        ]
+                      },
+                      "b": {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      "c": {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      }
+                    },
+                    "required": [
+                      "a",
+                      "b",
+                      "c"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "domain": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -10,
+                      "maximum": 10
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": [
+                  "model",
+                  "parameters",
+                  "domain"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "const": "exponential"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "a": {
+                        "type": "number",
+                        "minimum": 0.1,
+                        "maximum": 10
+                      },
+                      "k": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "a",
+                      "k"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "domain": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -10,
+                      "maximum": 10
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": [
+                  "model",
+                  "parameters",
+                  "domain"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "triangle"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "type": "object",
+            "properties": {
+              "points": {
+                "type": "object",
+                "properties": {
+                  "A": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -10,
+                      "maximum": 10
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "B": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -10,
+                      "maximum": 10
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "C": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -10,
+                      "maximum": 10
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "points"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "demonstration"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "controls": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}
