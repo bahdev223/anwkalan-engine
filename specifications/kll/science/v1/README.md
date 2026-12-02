@@ -23,6 +23,22 @@ Une boucle série idéale avec une source continue et une résistance, plus au m
 La bibliothèque de symboles, de modèles et les compileurs seront étendus par versions pour molécules, optique, forces, SVT et dessin industriel. Ne pas prétendre couvrir ces domaines avant l'implémentation et la validation scientifique.
 
 ## Intégration
-Le noyau ne dépend pas de Django, React ou d'une IA. Pas d'écriture de base. Le registre LearningCapability doit déclarer une capacité disponible seulement après intégration de son renderer réel et de sa validation en production. La v1 est donc un noyau et un aperçu SVG, pas encore une capacité KLL jouable dans le lecteur, le Studio, les questions ou les examens. L'adaptateur devra épingler la version du contrat, protéger les rubriques, vérifier la parité des calculs web/serveur et gérer l'accès hors ligne.
+Le noyau ne dépend pas de Django, React ou d'une IA. Pas d'écriture de base. Le registre LearningCapability doit déclarer une capacité disponible seulement après intégration de son renderer réel et de sa validation en production. La v1 est donc un noyau, un aperçu SVG et un adaptateur de compilation KLL ; elle n'est pas encore une capacité interactive de production dans le lecteur, le Studio, les questions ou les examens. L'adaptateur devra épingler la version du contrat, protéger les rubriques, vérifier la parité des calculs web/serveur et gérer l'accès hors ligne.
 
 Tests : `PYTHONPATH=src python -m unittest discover -s tests -p test_science_component.py -v` (jsonschema installé).
+
+
+## Adaptateur KLL v0.2
+
+Un nœud SHOW, ASK, DO ou REMEDIATE peut contenir `science: [component]`. Le compilateur ajoute `science_ir` et déclare `science_component_v1` dans le manifeste, uniquement si le renderer web annonce explicitement cette fonctionnalité. Il borne le nombre de composants (4 par nœud, 32 par leçon), refuse les identifiants dupliqués à l'intérieur du nœud et tient compte de leur taille sérialisée dans le budget offline. Les leçons historiques sans science conservent leur manifeste. Le couple identité du nœud + identité locale du composant constitue l'identité d'instance ; une définition peut être réutilisée sur deux nœuds.
+
+Dans cette intégration, les modes demonstration/exploration sont utilisables en support d'une question ASK/DO avec la capacité de réponse déjà existante. Les modes de notation de la manipulation sont refusés par cet adaptateur tant qu'un service d'évaluation ne charge pas la définition et le barème canoniques d'une tentative authentifiée. Ils restent disponibles pour les aperçus auteurs et les tests internes du noyau. Aucun score du navigateur ne constitue une preuve officielle.
+
+## API interne d'aperçu
+
+- GET /v1/science/catalogue : catalogue de symboles et modèles supportés.
+- POST /v1/science/compile : corps {component, overrides} ; renvoie l'IR validé ou HTTP 422.
+- Aucun endpoint public de notation scientifique. Les barèmes et cibles restent privés.
+- À déployer derrière les limites de taille de requête, contrôle d'accès et quotas du service. Le lecteur élève doit consommer une définition publiée et révisée, jamais un composant fourni librement comme preuve.
+
+Tests d'intégration : `pytest tests/test_science_component.py tests/test_science_kll_integration.py tests/test_kll_v2_compiler.py`. Les tests de cette extension nécessitent les dépendances de test du projet.
