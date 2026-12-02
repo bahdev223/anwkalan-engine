@@ -297,6 +297,12 @@ def validate_source(source, *, registry=None, asset_root=None, require_physical_
 
     language_policy = _validate_language_policy(source)
     _validate_education_contract(source, language_policy)
+    higher_path = source["education"]["policy_code"] == "formal_higher_education_draft_v1"
+    higher_policy = pedagogy["policy_version"] == "higher-education-advisory-v1"
+    if higher_path != higher_policy:
+        fail("EDU-F005", "$.pedagogy.policy_version", "Politique universitaire et parcours doivent correspondre.")
+    if higher_path and curriculum["grade"] not in {"L1", "L2", "L3", "M1", "M2"}:
+        fail("EDU-F005", "$.curriculum.grade", "Niveau universitaire L1 à M2 attendu.")
 
     messages = source.get("messages")
     if not isinstance(messages, dict):
