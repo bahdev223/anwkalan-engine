@@ -1,6 +1,6 @@
 """Deterministic compiler and private metric evaluator for KLL science."""
 from math import exp, expm1, hypot, sqrt, isclose
-from .contract import VERSION, SYMBOLS, circuit_order, resolve, fail, closed, number, catalogue
+from .contract import VERSION, SYMBOLS, circuit_order, resolve, fail, closed, number, catalogue, validate
 
 
 def metric(value,unit):
@@ -102,7 +102,8 @@ def compile_component(component, overrides=None):
 
 def grade_component(component, submitted_parameters, private_rubric):
     """Internal server function only. Never accept the rubric or canonical component from a learner."""
-    if component.get("mode") not in ("exercise","assessment","exam","remediation"):
+    validate(component)
+    if component["mode"] not in ("exercise","assessment","exam","remediation"):
         fail("mode","this component is not gradable")
     if type(submitted_parameters) is not dict or set(submitted_parameters)!={c["field"] for c in component["controls"]}:
         fail("submission","all and only editable parameters must be submitted")
