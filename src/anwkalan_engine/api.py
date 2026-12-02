@@ -1,9 +1,10 @@
 """HTTP adapter for the extracted deterministic policy."""
 from typing import Literal
-from fastapi import FastAPI
-from pydantic import BaseModel, Field
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, ConfigDict, Field
 from . import __version__
 from .pedagogy import decide_next_action
+from .science import ScienceContractError, catalogue, compile_component
 
 app = FastAPI(title="ANW KALAN Engine", version=__version__)
 
@@ -36,3 +37,24 @@ def ready() -> dict:
 @app.post("/v1/pedagogy/decide")
 def decide(request: DecisionRequest) -> dict:
     return decide_next_action(request.model_dump())
+
+
+# Author preview only. The deployment adapter must enforce transport size,
+# access control and rate limits. No student attempt or official grade is written.
+class SciencePreviewRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    component: dict
+    overrides: dict = Field(default_factory=dict, max_length=12)
+
+
+@app.get("/v1/science/catalogue")
+def science_catalogue() -> dict:
+    return catalogue()
+
+
+@app.post("/v1/science/compile")
+def science_compile(request: SciencePreviewRequest) -> dict:
+    try:
+        return compile_component(request.component, request.overrides)
+    except ScienceContractError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
