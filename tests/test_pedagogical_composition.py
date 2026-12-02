@@ -7,13 +7,13 @@ def unit(**overrides):
     return dict(unit_id="u1", objective="Calculate and justify a result",
                 content_types=["calculation"], evidence_kind="calculate",
                 evidence_task="Solve an unseen case", criteria=["correct units", "reasoning"],
-                source_refs=["source:1"], prerequisites=["algebra"], **{}) | overrides
+                source_refs=["source:1"], prerequisites=["algebra"]) | overrides
 
 
 def compose(units=None, **kwargs):
     return compose_course(**(dict(units=[unit()] if units is None else units,
         level="L2", discipline="mathematics",
-        available_forms=["equation", "exercise", "diagram", "open_response", "text"]) | kwargs))
+        available_forms=["equation", "exercise", "concept_map", "diagram", "open_response", "text"]) | kwargs))
 
 
 def test_mixed_chapters_choose_distinct_methods():
