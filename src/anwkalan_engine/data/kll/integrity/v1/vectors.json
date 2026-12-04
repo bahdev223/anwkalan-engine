@@ -152,6 +152,25 @@
       },
       "canonical": "{\"m\":-9007199254740991,\"n\":9007199254740991}",
       "sha256": "3f54c80abdfbc38f08ed5654622eea6e7d7e58cbac36cf5a0670c8aeb054703d"
+    },
+    {
+      "name": "clés numériques (ordre lexical, pas l'ordre des propriétés JavaScript)",
+      "value": {
+        "nodes": {
+          "10": {
+            "next": "9"
+          },
+          "9": {
+            "next": "2"
+          },
+          "2": {
+            "next": "b"
+          },
+          "b": {}
+        }
+      },
+      "canonical": "{\"nodes\":{\"10\":{\"next\":\"9\"},\"2\":{\"next\":\"b\"},\"9\":{\"next\":\"2\"},\"b\":{}}}",
+      "sha256": "c96bc0b1f9db1e9a8e8bad4344ce16dec7a75121e71faa936f1338fd2a478d45"
     }
   ]
 }
