@@ -1,0 +1,157 @@
+{
+  "schema": "anwkalan.kll.integrity-vectors.v1",
+  "canonicalization": "jcs-rfc8785",
+  "hash": "sha256",
+  "description": "Chaque implémentation (Engine Python, Web, mobile) doit produire exactement `canonical` et `sha256` pour `value`. `legacy_sha256` est l'empreinte de l'ancienne forme Python (sort_keys) : acceptée en vérification seulement, jamais produite.",
+  "rejects": [
+    {
+      "name": "entier non portable (refusé par le signataire Python ; JavaScript ne peut pas le lire exactement)",
+      "json": "{\"n\":9007199254740993}"
+    }
+  ],
+  "vectors": [
+    {
+      "name": "flottant entier",
+      "value": {
+        "scale": 1.0,
+        "opacity": 0.5,
+        "count": 4
+      },
+      "canonical": "{\"count\":4,\"opacity\":0.5,\"scale\":1}",
+      "sha256": "ffe4366cdb1847756e99c978db9af08ec2abff91e98d99172afede7d3c5cc5a3",
+      "legacy_sha256": "a5f2800161abf69e8eb9de479f9ca0d22b2b0ca8016b37064c7b3da4f2820a10"
+    },
+    {
+      "name": "exposants",
+      "value": [
+        1e-07,
+        1.5e-06,
+        1e-06,
+        1e+21,
+        1.23e+22,
+        1e+20,
+        -2.5e-08
+      ],
+      "canonical": "[1e-7,0.0000015,0.000001,1e+21,1.23e+22,100000000000000000000,-2.5e-8]",
+      "sha256": "7c4ad93d551e5627e1ad18c47c26f16013629742c6a05497cd197fa1be89d8ca",
+      "legacy_sha256": "6b46b2e9046c04df10c94e2f07517a7b2371dfd43b544d68aa13f95c3715d590"
+    },
+    {
+      "name": "arrondi binaire",
+      "value": {
+        "sum": 0.30000000000000004,
+        "third": 0.3333333333333333
+      },
+      "canonical": "{\"sum\":0.30000000000000004,\"third\":0.3333333333333333}",
+      "sha256": "5215c255b305d6de81590e990dda9b0faa426890065cbc4c9a8b65fa7cff4eb9"
+    },
+    {
+      "name": "zéro négatif",
+      "value": [
+        -0.0,
+        0.0,
+        0
+      ],
+      "canonical": "[0,0,0]",
+      "sha256": "2a08979e8002252124e861b2816490b04fe03b6b779f9287fb7c25652bbc4052",
+      "legacy_sha256": "e87104a831853611388c649dd1301dfa2985195171359f0c6cc71478d676bb42"
+    },
+    {
+      "name": "ordre UTF-16 des clés",
+      "value": {
+        "b": 1,
+        "a": 2,
+        "A": 3,
+        "é": 4,
+        "😀": 5,
+        "｡": 6,
+        "aa": 7,
+        "": 8
+      },
+      "canonical": "{\"\":8,\"A\":3,\"a\":2,\"aa\":7,\"b\":1,\"é\":4,\"😀\":5,\"｡\":6}",
+      "sha256": "69d5c10ffc9c028b34a6acb6597769b5f2613738df4daa74c2137fc4c7e7ae5a",
+      "legacy_sha256": "24167a1edb1723786dd21f93264304f1fe280040d4d044c877d0629720785a2f"
+    },
+    {
+      "name": "chaînes",
+      "value": {
+        "bm": "Bamakɔ ɲɛ",
+        "ctl": "\u0001\b\f\n\r\t\u001f",
+        "quote": "\"\\/",
+        "ff": "Ɓeydugol"
+      },
+      "canonical": "{\"bm\":\"Bamakɔ ɲɛ\",\"ctl\":\"\\u0001\\b\\f\\n\\r\\t\\u001f\",\"ff\":\"Ɓeydugol\",\"quote\":\"\\\"\\\\/\"}",
+      "sha256": "bf10b5d968a3053d10ef1e3197c6d1fe7ee49007ad54bdee4657855792d5f968"
+    },
+    {
+      "name": "structures vides et littéraux",
+      "value": {
+        "o": {},
+        "l": [],
+        "t": true,
+        "f": false,
+        "n": null
+      },
+      "canonical": "{\"f\":false,\"l\":[],\"n\":null,\"o\":{},\"t\":true}",
+      "sha256": "8a9e1b6d713f286c4481a7797bc1cada1cae47d16608808a004ebe36f56d5ca1"
+    },
+    {
+      "name": "imbrication",
+      "value": {
+        "z": [
+          {
+            "y": 2.0,
+            "x": [
+              1,
+              {
+                "b": null,
+                "a": "4"
+              }
+            ]
+          }
+        ],
+        "a": {
+          "c": 3,
+          "b": [
+            true
+          ]
+        }
+      },
+      "canonical": "{\"a\":{\"b\":[true],\"c\":3},\"z\":[{\"x\":[1,{\"a\":\"4\",\"b\":null}],\"y\":2}]}",
+      "sha256": "34661d7af1bc00836895b5a4ab432b396e759bd0587ad5a40e39ba056523aa07",
+      "legacy_sha256": "40711baa7b0ed7523aa5e5df52e00bbf33400d693e4c82de04b465e3485f34b2"
+    },
+    {
+      "name": "tracé de glyphe",
+      "value": {
+        "character": "4",
+        "points": [
+          [
+            50.0,
+            20.0
+          ],
+          [
+            12.5,
+            87.25
+          ],
+          [
+            100.0,
+            120.0
+          ]
+        ]
+      },
+      "canonical": "{\"character\":\"4\",\"points\":[[50,20],[12.5,87.25],[100,120]]}",
+      "sha256": "1b91e07971d4ec8675c24fb4ac9d670700918cad68554d1c7b2f017ba83bed62",
+      "legacy_sha256": "230807d32624bc5fb3be88c9deaeb557395c4bb38b24a669591c825297ec6456"
+    },
+    {
+      "name": "entier maximal portable",
+      "value": {
+        "n": 9007199254740991,
+        "m": -9007199254740991
+      },
+      "canonical": "{\"m\":-9007199254740991,\"n\":9007199254740991}",
+      "sha256": "3f54c80abdfbc38f08ed5654622eea6e7d7e58cbac36cf5a0670c8aeb054703d"
+    }
+  ]
+}
