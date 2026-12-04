@@ -1,0 +1,27 @@
+name: Engine tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  core-without-server:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Le cœur doit s'installer et compiler du KLL sans FastAPI.
+      - run: pip install .
+      - run: python -c "import importlib.util as u, anwkalan_engine.kll.v2 as k; assert u.find_spec('fastapi') is None; print('core OK')"
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[test]'
+      - run: pytest -q
